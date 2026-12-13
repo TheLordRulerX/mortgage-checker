@@ -179,3 +179,19 @@ def build_features(row: Mapping[str, Any]) -> dict[str, int | float]:
         ),
         "total_units": int(total_units_value),
     }
+
+
+RATIO_NAMES = ("loan_to_income", "property_to_income")
+
+
+def add_ratio_columns(frame):
+    """Return a copy of a model-feature DataFrame with the two ratio columns.
+
+    The input must come from build_features, so income is in THOUSANDS of
+    dollars while loan_amount and property_value are in dollars.
+    """
+    income_dollars = frame["income"] * 1_000
+    return frame.assign(
+        loan_to_income=frame["loan_amount"] / income_dollars,
+        property_to_income=frame["property_value"] / income_dollars,
+    )
