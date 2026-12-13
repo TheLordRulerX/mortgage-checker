@@ -1,0 +1,2 @@
+loan_amount,property_value,ltv,income,dti_band,loan_term,loan_type,lien_status,construction_method,total_units,denied
+305000,335000,0.9104477611940298,114.0,3,360.0,1,1,1,1,0

@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-12-13T20:46:19+00:00",
+  "data": "HMDA 2022 New Jersey home purchases",
+  "rows": 98803,
+  "denial_rate": 0.09659625719866806,
+  "split_rows": {
+    "train": 69163,
+    "validation": 14819,
+    "test": 14821
+  },
+  "seed": 42,
+  "frozen_choice": {
+    "model": "LightGBM",
+    "partner": null,
+    "ratios": false,
+    "calibration": "none",
+    "params": {
+      "LightGBM": {
+        "subsample_freq": 1,
+        "subsample": 0.7,
+        "reg_lambda": 0,
+        "num_leaves": 63,
+        "n_estimators": 500,
+        "min_child_samples": 50,
+        "learning_rate": 0.01,
+        "colsample_bytree": 0.8
+      }
+    },
+    "threshold_rule": "max precision with recall >= 0.7"
+  },
+  "threshold": 0.06628689185078587,
+  "feature_names": [
+    "loan_amount",
+    "property_value",
+    "ltv",
+    "income",
+    "dti_band",
+    "loan_term",
+    "loan_type",
+    "lien_status",
+    "construction_method",
+    "total_units"
+  ],
+  "dti_bands": [
+    "<20%",
+    "20%-<30%",
+    "30%-<36%",
+    "36-42%",
+    "43-49%",
+    "50%-60%",
+    ">60%"
+  ],
+  "test_scores": {
+    "accuracy": 0.6815329599892045,
+    "precision": 0.1872502378686965,
+    "recall": 0.6866713189113748,
+    "f1": 0.2942583732057416,
+    "pr_auc": 0.4890806584850744,
+    "roc_auc": 0.7636687227169721,
+    "brier": 0.06462126126609267
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  }
+}
