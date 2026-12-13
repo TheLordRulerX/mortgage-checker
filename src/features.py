@@ -4,6 +4,8 @@ from collections.abc import Mapping
 import math
 from typing import Any
 
+import pandas as pd
+
 
 DTI_BANDS = (
     "<20%",
@@ -195,3 +197,16 @@ def add_ratio_columns(frame):
         loan_to_income=frame["loan_amount"] / income_dollars,
         property_to_income=frame["property_value"] / income_dollars,
     )
+
+
+class FeatureBuilder:
+    """Turn one app request into a one-row model input with a fixed column order."""
+
+    def __init__(self, feature_names):
+        self.feature_names = list(feature_names)
+
+    def build(self, request: Mapping[str, Any]) -> pd.DataFrame:
+        # HMDA-style DTI would make build_features read income as thousands.
+        if "dti_band" not in request:
+            raise ValueError("Missing required input: dti_band")
+        return pd.DataFrame([build_features(request)])[self.feature_names]
