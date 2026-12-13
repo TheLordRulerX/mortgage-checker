@@ -1,6 +1,6 @@
 # Mortgage Pre-Application Checker
 
-A locally run educational project that estimates the chance of a recorded mortgage denial for New Jersey home-purchase applications in 2022. The estimate is not a lending decision or lending advice. It describes historical decisions for complete applications and does not estimate repayment risk.
+A locally run project that estimates the chance of a recorded mortgage denial for New Jersey home-purchase applications in 2022. The estimate is not a lending decision or lending advice. It describes historical decisions for complete applications and does not estimate repayment risk.
 
 ## Data
 
