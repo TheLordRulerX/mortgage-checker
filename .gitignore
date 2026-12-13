@@ -1,0 +1,23 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local datasets and archives
+data/**
+!data/README.md
+archive/**
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+**/kaggle.json
+*.pem
+*.key
+
+# Generated figures
+reports/figures/*.png
