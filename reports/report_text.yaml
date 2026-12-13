@@ -1,28 +1,90 @@
-# Fill every blank text field before running src/make_report.py.
-# Member list may contain one or two entries, matching the course rules.
+# Report narrative and captions. Numeric results are read from committed artifacts.
 cover:
-  project_title: "" # Enter the final project title.
-  domain: "" # Name the application domain.
-  members:
-    - name: "" # Enter member name.
-      roll_number: "" # Enter member roll number.
-  semester: "" # Enter the semester.
-  course_code: "" # Enter the course code from the rubric.
-  date: "" # Enter the report date.
+  project_title: "Mortgage Application Denial Risk Estimation"
+  domain: "Educational machine learning for historical mortgage application outcomes"
+
+repository_url: "https://github.com/TheLordRulerX/mortgage-checker"
 
 text:
-  summary: "" # About half a page: problem, proposed AI solution, expected outcome.
-  technology_explanations: "" # Explain why the listed technologies are used.
-  dataset_source: "" # Describe the source and credit the uploader and HMDA.
-  preprocessing: "" # Explain filters, required inputs, feature handling, and exclusions.
-  model_algorithm: "" # State the selected algorithm and why it fits this task.
-  training_process: "" # Explain split, validation, model selection, and final test procedure.
-  architecture: "" # Explain the data flow shown in the generated architecture diagram.
-  fairness: "" # Summarize fairness checks and their limits.
-  limitations: "" # Explain project limitations and intended use.
-  results_notes: "" # Interpret the measured results without adding unsupported claims.
+  summary: >-
+    This project estimates how often applications with recorded characteristics
+    similar to a planned home purchase were denied in the 2022 New Jersey HMDA
+    data. A shared feature function prepares both historical records and app
+    requests, and a saved LightGBM model produces an estimate with feature
+    contributions. A FastAPI service exposes the prediction and a Streamlit
+    interface collects inputs and presents the result. The report records the
+    dataset filters, model evaluation, and group checks using committed project
+    artifacts. The output describes historical decisions; it is not a lending
+    decision, advice, or an estimate of repayment risk.
+  technology_explanations: >-
+    Python and pandas support data loading and analysis; scikit-learn and
+    LightGBM provide model pipelines and evaluation, while SHAP explains
+    individual model outputs. FastAPI serves predictions to the Streamlit
+    interface. Matplotlib creates charts, and ReportLab builds this PDF.
+    Jupyter records the modeling workflow; joblib saves the model, and pytest
+    checks project behavior.
+  dataset_source: >-
+    The project uses the 2022 New Jersey HMDA loan-level dataset uploaded by
+    shantanusharma to Kaggle. The project README records public-domain status
+    as checked by the project owner. Field meanings are documented by the
+    Consumer Financial Protection Bureau; source and field-definition links
+    are provided below.
+  preprocessing: >-
+    The loader keeps decisions 1, 2, and 3; home-purchase purpose; owner-
+    occupied properties; ordinary loans; and one-to-four-unit properties. It
+    then requires the DTI, income, property value, loan term, and loan amount,
+    and keeps positive income. The target marks action_taken 3 as denied.
+    Shared feature logic rounds loan and property amounts to $10,000-band
+    midpoints, calculates loan-to-value, converts app income to thousands,
+    encodes categories, and maps DTI values to the defined bands.
+  model_algorithm: >-
+    The frozen model is LightGBM, a gradient-boosted decision-tree method.
+    The notebook uses PR AUC as its primary comparison metric because the
+    target is denial, and the recorded cross-validation comparison and
+    five-run summary place LightGBM highest among the listed candidates on
+    that metric. This is the project's selection rationale, not a guarantee
+    of future performance. The feature set combines amounts, loan-to-value,
+    income, DTI band, term, and encoded loan characteristics; the saved
+    configuration does not add the optional ratio features.
+  training_process: >-
+    The notebook uses stratified, grouped train, validation, and test
+    partitions so duplicate feature rows stay together. Candidate models are
+    compared on common grouped folds, settings are tuned without using the
+    test scores for selection, and the frozen choice is evaluated over five
+    seeds on the same held-out test partition. Each run selects its flag
+    threshold on validation data under the recorded recall constraint. The
+    five-run variation therefore reflects training and threshold changes,
+    not different test samples.
+  architecture: >-
+    The interface accepts planned application values and sends them to the
+    FastAPI prediction endpoint. Shared preprocessing in src/features.py
+    converts the request to the model's feature format; the saved model
+    returns a probability and feature contributions. The API response is
+    displayed by the Streamlit interface with an educational-use disclaimer.
+  results_notes: >-
+    The table and chart report the recorded five-run mean and standard
+    deviation for each model. For LightGBM, recall is around the threshold
+    selection target while precision is substantially lower, so many flagged
+    cases were not denials. Accuracy, ranking metrics, the test confusion
+    matrix, and calibration curve describe different aspects of this held-out
+    evaluation; none establishes how an individual lender would decide.
+  fairness: >-
+    The committed fairness file compares recorded denial rates, recall, and
+    false-positive rates across its listed demographic groups; these fields
+    are audit fields, not model inputs. Small groups are marked because their
+    estimates can be unstable. Differences describe this dataset and model
+    evaluation: they do not establish that a model is fair or unfair, and
+    similar group results would not prove fairness.
+  limitations: >-
+    The model reflects one state's 2022 home-purchase application records and
+    historical lender decisions. It has no credit score or credit history and
+    does not estimate repayment ability or causation. Removing demographic
+    fields from prediction does not prevent other inputs from acting as
+    proxies. Form values may differ from lender-verified figures, and the
+    estimate must not be treated as an approval, denial, or lending advice.
 
 captions:
-  input_screenshot: "" # Explain what the input screenshot shows.
-  processing_screenshot: "" # Explain what the processing screenshot shows.
-  result_screenshot: "" # Explain the result screenshot and its numbered markers.
+  "01_input": "The input screen collects the planned loan, property, income, DTI band, term, and loan characteristics used for an estimate."
+  "02_result_low": "This committed example shows a lower estimate and the model factors displayed with that result."
+  "03_result_high": "This committed example shows a higher estimate and the accompanying model-factor chart."
+  "04_what_if": "The what-if screen compares a changed input set with the earlier estimate; the comparison is a model response, not a causal claim."

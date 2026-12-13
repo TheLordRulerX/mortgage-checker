@@ -21,5 +21,6 @@ kaggle.json
 
 # Generated figures
 reports/figures/*.png
+reports/report_config.local.yaml
 
 .idea/
