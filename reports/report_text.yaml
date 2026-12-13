@@ -1,0 +1,28 @@
+# Fill every blank text field before running src/make_report.py.
+# Member list may contain one or two entries, matching the course rules.
+cover:
+  project_title: "" # Enter the final project title.
+  domain: "" # Name the application domain.
+  members:
+    - name: "" # Enter member name.
+      roll_number: "" # Enter member roll number.
+  semester: "" # Enter the semester.
+  course_code: "" # Enter the course code from the rubric.
+  date: "" # Enter the report date.
+
+text:
+  summary: "" # About half a page: problem, proposed AI solution, expected outcome.
+  technology_explanations: "" # Explain why the listed technologies are used.
+  dataset_source: "" # Describe the source and credit the uploader and HMDA.
+  preprocessing: "" # Explain filters, required inputs, feature handling, and exclusions.
+  model_algorithm: "" # State the selected algorithm and why it fits this task.
+  training_process: "" # Explain split, validation, model selection, and final test procedure.
+  architecture: "" # Explain the data flow shown in the generated architecture diagram.
+  fairness: "" # Summarize fairness checks and their limits.
+  limitations: "" # Explain project limitations and intended use.
+  results_notes: "" # Interpret the measured results without adding unsupported claims.
+
+captions:
+  input_screenshot: "" # Explain what the input screenshot shows.
+  processing_screenshot: "" # Explain what the processing screenshot shows.
+  result_screenshot: "" # Explain the result screenshot and its numbered markers.
