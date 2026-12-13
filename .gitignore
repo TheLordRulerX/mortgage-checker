@@ -21,3 +21,5 @@ kaggle.json
 
 # Generated figures
 reports/figures/*.png
+
+.idea/
